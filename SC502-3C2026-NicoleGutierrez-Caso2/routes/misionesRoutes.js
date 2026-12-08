@@ -1,0 +1,1 @@
+const router=require('express').Router();const c=require('../controllers/misionesController');router.get('/',c.listar);router.put('/:id',c.editar);router.put('/:id/finalizar',c.finalizar);router.post('/:id/participantes',c.agregarParticipante);router.delete('/:id/participantes/:participanteId',c.quitarParticipante);module.exports=router;

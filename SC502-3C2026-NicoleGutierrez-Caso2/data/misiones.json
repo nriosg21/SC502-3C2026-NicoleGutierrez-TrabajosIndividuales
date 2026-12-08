@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "naveId": 1,
+    "nombreNave": "Nebula X1",
+    "piloto": "Nicole Gutierrez",
+    "destino": "Marte",
+    "participantes": [],
+    "estado": "Finalizada",
+    "fechaSalida": "2026-12-08T07:07:24.810Z",
+    "fechaFinalizacion": "2026-12-08T07:07:45.131Z"
+  }
+]

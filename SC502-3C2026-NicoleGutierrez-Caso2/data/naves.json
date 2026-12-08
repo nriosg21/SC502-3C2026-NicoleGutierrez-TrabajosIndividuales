@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nombreNave": "Nebula X1",
+    "modelo": "Exploradora",
+    "capacidad": 8,
+    "estado": "Disponible",
+    "pilotoAsignado": null,
+    "destino": null,
+    "fechaSalida": null
+  },
+  {
+    "id": 2,
+    "nombreNave": "Titan Z4",
+    "modelo": "Carga",
+    "capacidad": 20,
+    "estado": "Mantenimiento",
+    "pilotoAsignado": null,
+    "destino": null,
+    "fechaSalida": null
+  },
+  {
+    "id": 3,
+    "nombreNave": "Orion V2",
+    "modelo": "Combate",
+    "capacidad": 5,
+    "estado": "Disponible",
+    "pilotoAsignado": null,
+    "destino": null,
+    "fechaSalida": null
+  }
+]

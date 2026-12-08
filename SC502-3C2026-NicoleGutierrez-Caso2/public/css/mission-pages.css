@@ -1,0 +1,10 @@
+/* Lenguaje visual coherente con la pantalla principal NASA-inspired */
+body.nasa-subpage { background:radial-gradient(ellipse at 78% 15%,#142b44 0%,#080e1a 44%,#050811 100%);color:#eaf4ff; }
+.nasa-subpage .sidebar {background:linear-gradient(180deg,rgba(10,18,32,.96),rgba(6,11,20,.98));border-right:1px solid rgba(134,190,230,.17)}
+.nasa-subpage .brand strong {letter-spacing:.18em}.nasa-subpage .nav a {transition:background .2s,border-color .2s,transform .2s}.nasa-subpage .nav a:hover{transform:translateX(3px)}
+.nasa-subpage .panel {background:linear-gradient(140deg,rgba(22,39,60,.86),rgba(10,19,34,.92));border:1px solid rgba(157,205,241,.19);box-shadow:0 22px 70px rgba(0,0,0,.24);backdrop-filter:blur(18px)}
+.nasa-subpage .hero h1{letter-spacing:-.04em}.nasa-subpage .hero{position:relative}.nasa-subpage .hero:after{content:'';position:absolute;right:5%;top:0;width:120px;height:120px;border:1px solid rgba(132,209,250,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(132,209,250,.035),0 0 0 46px rgba(132,209,250,.025);pointer-events:none}
+.nasa-subpage .btn{transition:transform .2s,box-shadow .2s}.nasa-subpage .btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(40,148,230,.18)}
+.nasa-subpage input:focus,.nasa-subpage select:focus{outline:2px solid #70c8f6;outline-offset:2px}
+.nasa-subpage tbody tr{transition:background .18s}.nasa-subpage tbody tr:hover{background:rgba(100,184,230,.075)}
+@media (prefers-reduced-motion:reduce){.nasa-subpage *, .nasa-subpage *:before,.nasa-subpage *:after{animation:none!important;transition:none!important}}

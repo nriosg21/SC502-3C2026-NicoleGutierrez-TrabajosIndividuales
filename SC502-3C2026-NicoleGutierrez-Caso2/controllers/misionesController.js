@@ -1,0 +1,20 @@
+const store=require('../services/navesStore');
+const idValido=req=>{const id=Number(req.params.id);return Number.isSafeInteger(id)&&id>0?id:null};
+const texto=v=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=100;
+const respuesta=(res,r)=>res.status(r.status).json({exito:r.status===200,mensaje:r.mensaje,...(r.mision?{mision:r.mision}:{})});
+exports.listar=async(req,res,next)=>{try{const misiones=await store.leerMisiones();res.json({exito:true,misiones:misiones.sort((a,b)=>b.id-a.id)});}catch(e){next(e)}};
+exports.editar=async(req,res,next)=>{try{
+ const id=idValido(req);if(!id)return res.status(400).json({exito:false,mensaje:'ID inválido'});
+ const {piloto,destino}=req.body||{};
+ if(!texto(piloto)||!texto(destino))return res.status(400).json({exito:false,mensaje:'Piloto y destino son obligatorios (máximo 100 caracteres).'});
+ const r=await store.actualizar((naves,misiones)=>{const m=misiones.find(x=>x.id===id);if(!m)return {status:404,mensaje:'Misión no encontrada'};if(m.estado!=='En misión')return {status:409,mensaje:'Una misión finalizada no se puede editar'};const nave=naves.find(n=>n.id===m.naveId);if(!nave||nave.estado!=='En misión')return {status:409,mensaje:'Estado de nave incompatible'};m.piloto=piloto.trim();m.destino=destino.trim();nave.pilotoAsignado=m.piloto;nave.destino=m.destino;return {status:200,mensaje:'Misión actualizada',mision:m,guardar:true}});respuesta(res,r);
+ }catch(e){next(e)}};
+exports.finalizar=async(req,res,next)=>{try{const id=idValido(req);if(!id)return res.status(400).json({exito:false,mensaje:'ID inválido'});
+ const r=await store.actualizar((naves,misiones)=>{const m=misiones.find(x=>x.id===id);if(!m)return {status:404,mensaje:'Misión no encontrada'};if(m.estado==='Finalizada')return {status:409,mensaje:'La misión ya está finalizada'};const nave=naves.find(n=>n.id===m.naveId);if(!nave||nave.estado!=='En misión')return {status:409,mensaje:'La nave no está en misión'};m.estado='Finalizada';m.fechaFinalizacion=new Date().toISOString();nave.estado='Disponible';nave.pilotoAsignado=null;nave.destino=null;nave.fechaSalida=null;return {status:200,mensaje:'Misión finalizada; nave disponible nuevamente',mision:m,guardar:true}});respuesta(res,r);
+ }catch(e){next(e)}};
+exports.agregarParticipante=async(req,res,next)=>{try{const id=idValido(req),nombre=req.body?.nombre;if(!id||!texto(nombre))return res.status(400).json({exito:false,mensaje:'ID o nombre inválido (máximo 100 caracteres)'});
+ const r=await store.actualizar((naves,misiones)=>{const m=misiones.find(x=>x.id===id);if(!m)return {status:404,mensaje:'Misión no encontrada'};if(m.estado!=='En misión')return {status:409,mensaje:'La misión está finalizada'};const nave=naves.find(n=>n.id===m.naveId);if(!nave)return {status:404,mensaje:'Nave no encontrada'};if(m.participantes.some(p=>p.nombre.toLowerCase()===nombre.trim().toLowerCase())||m.piloto.toLowerCase()===nombre.trim().toLowerCase())return {status:409,mensaje:'La persona ya pertenece a la misión'};if(m.participantes.length+1>=nave.capacidad)return {status:409,mensaje:'Capacidad máxima alcanzada (incluye al piloto)'};const pid=m.participantes.reduce((max,p)=>Math.max(max,p.id),0)+1;m.participantes.push({id:pid,nombre:nombre.trim()});return {status:200,mensaje:'Participante agregado',mision:m,guardar:true}});respuesta(res,r);
+ }catch(e){next(e)}};
+exports.quitarParticipante=async(req,res,next)=>{try{const id=idValido(req),pid=Number(req.params.participanteId);if(!id||!Number.isSafeInteger(pid)||pid<=0)return res.status(400).json({exito:false,mensaje:'Identificador inválido'});
+ const r=await store.actualizar((naves,misiones)=>{const m=misiones.find(x=>x.id===id);if(!m)return {status:404,mensaje:'Misión no encontrada'};if(m.estado!=='En misión')return {status:409,mensaje:'La misión está finalizada'};const i=m.participantes.findIndex(p=>p.id===pid);if(i===-1)return {status:404,mensaje:'Participante no encontrado'};m.participantes.splice(i,1);return {status:200,mensaje:'Participante eliminado',mision:m,guardar:true}});respuesta(res,r);
+ }catch(e){next(e)}};
